@@ -69,7 +69,9 @@
     </div>
 
      </div> </div> <div class="contact-form-container">
-            <form action="https://formsubmit.co/studiolinesthoughts@gmail.com" method="POST">
+            <form id="contact-form" action="https://formsubmit.co/studiolinesthoughts@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="New Inquiry from Lines & Thoughts Website">
+                <input type="hidden" name="_template" value="table">
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" class="form-control" required placeholder="Your full name">
@@ -90,7 +92,8 @@
                     <textarea id="message" name="message" class="form-control" required placeholder="Tell us about your project or inquiry..."></textarea>
                 </div>
                 
-                <button type="submit" class="submit-btn">Send Message</button>
+                <button type="submit" id="contact-submit-btn" class="submit-btn">Send Message</button>
+                <p id="form-status" style="margin-top: 15px; font-size: 13px; display: none;" aria-live="polite"></p>
             </form>
         </div>
 
@@ -103,11 +106,52 @@
 <footer class="footer-new">
         <div class="container">
             <div class="copyright-bar">
-                <p>all rights reserved to lines & thoughts | built by . <a href="#">hostbolt</a></p>
+                <p>all rights reserved to lines & thoughts | built by . <a href="https://hostbolt.in" target="_blank" rel="noopener noreferrer">hostbolt</a></p>
             </div>
         </div> 
 </footer>
      <script src="script.js?v=3"></script>
+     <script>
+       (function () {
+         const form = document.getElementById('contact-form');
+         const btn = document.getElementById('contact-submit-btn');
+         const statusEl = document.getElementById('form-status');
+         if (!form || !btn || !statusEl) return;
+
+         form.addEventListener('submit', async function (e) {
+           e.preventDefault();
+           btn.disabled = true;
+           const originalText = btn.textContent;
+           btn.textContent = 'Sending...';
+           statusEl.style.display = 'none';
+
+           try {
+             const formData = new FormData(form);
+             const res = await fetch('https://formsubmit.co/ajax/studiolinesthoughts@gmail.com', {
+               method: 'POST',
+               headers: { 'Accept': 'application/json' },
+               body: formData
+             });
+             const data = await res.json();
+             if (res.ok && (data.success === 'true' || data.success === true)) {
+               statusEl.textContent = 'Thank you! Your message has been sent.';
+               statusEl.style.color = '#1a7f37';
+               statusEl.style.display = 'block';
+               form.reset();
+             } else {
+               throw new Error(data.message || 'Submission failed.');
+             }
+           } catch (err) {
+             statusEl.textContent = 'Could not send message right now. Please email us at studiolinesthoughts@gmail.com or try again.';
+             statusEl.style.color = '#c92a2a';
+             statusEl.style.display = 'block';
+           } finally {
+             btn.disabled = false;
+             btn.textContent = originalText;
+           }
+         });
+       })();
+     </script>
 </body>
 </html>
 
