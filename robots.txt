@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data-editor
+Disallow: /picker
+
+Sitemap: https://www.linesandthoughts.in/sitemap.xml

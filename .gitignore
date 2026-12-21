@@ -2,6 +2,7 @@ node_modules/
 *.js
 !script.js
 picker.html
+data-editor.html
 package.json
 package-lock.json
 *.mp4
